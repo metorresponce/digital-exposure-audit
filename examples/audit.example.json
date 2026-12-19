@@ -1,0 +1,114 @@
+{
+  "dns": {
+    "addresses": [
+      "192.0.2.10"
+    ],
+    "sampled_address": "192.0.2.10"
+  },
+  "findings": [
+    {
+      "control": "public_dns",
+      "explanation": "Synthetic resolver observation; the reserved illustrative address is not a live target.",
+      "status": "observed"
+    },
+    {
+      "control": "http_to_https",
+      "explanation": "HTTP redirects to HTTPS. Same hostname.",
+      "status": "observed"
+    },
+    {
+      "control": "tls_validation",
+      "explanation": "TLS and hostname verification succeeded for the sampled connection.",
+      "status": "observed"
+    },
+    {
+      "control": "certificate_expiry",
+      "explanation": "Certificate validity remaining: 90 whole days (review threshold: 30).",
+      "status": "observed"
+    },
+    {
+      "control": "hsts",
+      "explanation": "Positive HSTS max-age observed.",
+      "status": "observed"
+    },
+    {
+      "control": "content_security_policy",
+      "explanation": "Enforcing CSP header observed; policy strength not evaluated.",
+      "status": "observed"
+    },
+    {
+      "control": "content_type_options",
+      "explanation": "nosniff observed.",
+      "status": "observed"
+    },
+    {
+      "control": "framing_policy",
+      "explanation": "A framing control is present; strength not evaluated.",
+      "status": "observed"
+    },
+    {
+      "control": "referrer_policy",
+      "explanation": "Referrer-Policy header observed.",
+      "status": "observed"
+    },
+    {
+      "control": "permissions_policy",
+      "explanation": "Review feature permissions in context.",
+      "status": "review"
+    }
+  ],
+  "hostname": "example.com",
+  "http": {
+    "headers": null,
+    "redirect": {
+      "hostname": "example.com",
+      "port": null,
+      "present": true,
+      "same_hostname": true,
+      "scheme": "https",
+      "valid_http_destination": true
+    },
+    "status": 301
+  },
+  "https": {
+    "headers": {
+      "csp_frame_ancestors_present": true,
+      "csp_present": true,
+      "csp_report_only_present": false,
+      "hsts_max_age_seconds": 31536000,
+      "hsts_present": true,
+      "permissions_policy_present": false,
+      "referrer_policy_present": true,
+      "x_content_type_options_nosniff": true,
+      "x_frame_options_recognized": false
+    },
+    "redirect": {
+      "present": false
+    },
+    "status": 200,
+    "tls": {
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "days_until_expiry": 90,
+      "not_after_utc": "2027-03-18T00:00:00+00:00",
+      "protocol": "TLSv1.3",
+      "verified": true
+    }
+  },
+  "limitations": [
+    "SYNTHETIC FIXTURE. No DNS, TCP, HTTP or TLS requests were made. The reserved address is illustrative and would be blocked by the live audit.",
+    "Header observations do not establish security or compliance."
+  ],
+  "observed_at_utc": "2026-12-18T00:00:00+00:00",
+  "schema_version": "1.0",
+  "scope": {
+    "addresses_sampled": 1,
+    "path": "/",
+    "ports": [
+      80,
+      443
+    ],
+    "redirects_followed": false
+  },
+  "synthetic_example": true,
+  "tool_version": "0.1.0"
+}

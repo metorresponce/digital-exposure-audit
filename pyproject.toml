@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "digital-exposure-audit"
+version = "0.1.0"
+description = "Bounded, non-intrusive checks of an authorized public hostname"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+authors = [{name = "Mariano Enrique Torres Ponce"}]
+
+[project.scripts]
+digital-exposure-audit = "digital_exposure_audit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
